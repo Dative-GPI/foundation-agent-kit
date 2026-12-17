@@ -5,7 +5,7 @@ base = "origin/main"
 protected = ["main"]
 
 [conventions]
-packs = ["vue"]
+packs = ["vue", "vue-lib"]
 checks = ".claude/checks.py"
 
 [acceptance]

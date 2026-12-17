@@ -108,6 +108,37 @@ class ConventionsTest(unittest.TestCase):
         self.assertIn("src/Query.cs:2 [CS-EMPTY-AUTHORIZATIONS]", result.stdout)
         self.assertNotIn("src/Open.cs", result.stdout)
 
+    def test_csharp_style_and_api_checks(self):
+        self.repo.write("src/Core.Kernel/Services/DeviceService.cs", textwrap.dedent("""
+            class DeviceService {
+              public DeviceService(ApplicationContext context) { }
+              async Task<int> A() { return await B(); }
+              async Task<int> C() { var n = (await D()).Count(); var m = items.Where(x => ids.Contains(x.Id)); return n; }
+            }
+            class GlobalDevices { }
+        """))
+        self.repo.write("src/Core.API/Controllers/DevicesController.cs", textwrap.dedent("""
+            [HttpGet("organisations/{organisationId:Guid}/devices/{deviceId:Guid}/alerts")]
+            [HttpPost("devices/{id:Guid}/associate")]
+            [HttpGet("organisations/{organisationId:Guid}/devices/{id:Guid}")]
+            var lang = Request.Headers["Accept-Language"];
+        """))
+        result = self.conventions("--base", "main")
+        for code in ("CS-RETURN-AWAIT", "CS-AWAIT-CHAIN", "CS-CONTAINS-MATCH", "CS-DBCONTEXT-INJECTION",
+                     "CS-FORBIDDEN-PREFIX", "CS-NESTED-ROUTE", "CS-CUSTOM-ROUTE", "CS-CONTROLLER-HEADERS"):
+            self.assertIn(code, result.stdout)
+        self.assertNotIn("DevicesController.cs:4 [CS-NESTED-ROUTE]", result.stdout)
+
+    def test_contains_is_allowed_in_ef_queries(self):
+        self.repo.write("src/Foundation.Context.Kernel/Repositories/DeviceRepository.cs",
+                        "class R { void A() { var q = _set.Where(x => ids.Contains(x.Id)); } }\n")
+        result = self.conventions("--base", "main")
+        self.assertNotIn("CS-CONTAINS-MATCH", result.stdout)
+
+    def test_vue_app_manual_import(self):
+        self.repo.write("src/app/Page.vue", 'import FSButton from "@dative-gpi/foundation-shared-components/components/FSButton.vue";\n')
+        self.assertIn("VUE-APP-MANUAL-IMPORT", self.conventions("--base", "main").stdout)
+
     def test_repo_checks_are_loaded(self):
         self.repo.write(".claude/checks.py", textwrap.dedent("""
             from foundation_kit import Check, is_cs, rx
@@ -224,6 +255,40 @@ class VerifyTest(unittest.TestCase):
         result = run([os.path.join(SCRIPTS, "verify.py")], self.repo.path)
         self.assertEqual(result.returncode, 1)
         self.assertIn("Échec : conventions", result.stdout)
+
+
+class SpecTests(unittest.TestCase):
+    WORKFLOW = os.path.dirname(SCRIPTS)
+    CHECK = os.path.join(WORKFLOW, "skills", "writing-specs", "scripts", "check_spec.py")
+
+    def write_spec(self, folder, transform):
+        with open(os.path.join(self.WORKFLOW, "templates", "spec.md"), encoding="utf-8") as handle:
+            text = transform(handle.read().replace("<id-en-kebab-case>", "demo"))
+        path = os.path.join(folder, "demo.md")
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        return path
+
+    def test_template_is_not_ready(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result = subprocess.run([sys.executable, self.CHECK, self.write_spec(folder, lambda t: t)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("gabarit", result.stdout)
+
+    def test_filled_spec_is_ready(self):
+        import re
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.write_spec(folder, lambda t: re.sub(r"<[^>\n]{3,}>", "x", t))
+            result = subprocess.run([sys.executable, self.CHECK, path], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_open_question_blocks_ready(self):
+        import re
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.write_spec(folder, lambda t: re.sub(r"<[^>\n]{3,}>", "x", t).replace("\nAucune\n", "\nQ1 : quel tri ?\n"))
+            result = subprocess.run([sys.executable, self.CHECK, path, "--for-status", "ready"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("questions ouvertes", result.stdout)
 
 
 if __name__ == "__main__":

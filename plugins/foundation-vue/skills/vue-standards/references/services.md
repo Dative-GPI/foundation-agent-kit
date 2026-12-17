@@ -13,7 +13,10 @@ Domaine (modèles, outils purs) ← services (ServiceFactory, composables) ← c
 ## Services
 
 - Une `ServiceFactory` par entité (`createComplete` ou `create(factory => factory.build(…))`) ; un appel non standard passe par `addCustom`.
-- Composables exportés : `use<Entité>` (`get`), `use<Entités>` (`getMany`), `useCreate<Entité>`, `useUpdate<Entité>`, `useRemove<Entité>`, `useSubscribeTo<Entités>`.
+- **Un service ne s'utilise jamais directement, seulement par ses composables.** La ServiceFactory reste privée dans son fichier, qui n'exporte que des composables, jamais le service ni une de ses méthodes (`export const getX = XServiceFactory.getMany`). Un composable qui a besoin de données reçoit ce que rend un composable (`getMany`, `fetching`, le `fetch` d'un `ComposableFactory.custom`), jamais une ServiceFactory.
+- Composables exportés : `use<Entité>` (`get`), `use<Entités>` (`getMany`), `useCreate<Entité>`, `useUpdate<Entité>`, `useRemove<Entité>`, `useSubscribeTo<Entités>`, et `use<Entités>Count` quand l'API compte (`ComposableFactory.custom` sur `countMany`, mêmes filtres que `getMany`).
+- `addUpdate` envoie un **POST** sur `ENTITY_URL(id)`, comme l'API.
+- Un en-tête HTTP ne s'ajoute jamais dans un composant : ce sont les plugins de l'application qui les posent.
 - URLs par des fonctions (`ENTITIES_URL()`, `ENTITY_URL(id)`) construites sur l'URL de base du module ; jamais de chaîne brute ailleurs. Tout paramètre placé dans un chemin passe par `encodeURIComponent`.
 
 ## Sémantique Bones.UI (1.1 et plus)
@@ -22,3 +25,4 @@ Domaine (modèles, outils purs) ← services (ServiceFactory, composables) ← c
 - `getMany(filtre)` ne prend que ses arguments : jamais de fonction de filtre en dernier argument, le filtrage est fait par l'API.
 - `update` renvoie une `Ref` : lire `.value`.
 - Un composable qui en enveloppe un autre renvoie la même forme (mêmes noms, mêmes types).
+- Un `watch` sur des filtres compare l'ancienne et la nouvelle valeur (`_.isEqual`) avant de relancer un `getMany`.

@@ -9,11 +9,11 @@ Ces règles valent pour tout dépôt qui active `foundation-workflow`. Le `CLAUD
 
 ## Le cycle
 
-1. **Spec.** Une fonctionnalité part d'une spec écrite et figée dans le dépôt (`docs/specs/<id>.md`) : contexte, critères d'acceptation numérotés, contrat de l'API ou du service, hors-périmètre. Pas de spec, pas d'implémentation : poser les questions avant d'écrire du code.
+1. **Spec** (`/foundation-workflow:writing-specs`). Une fonctionnalité part d'une spec écrite dans le dépôt (`docs/specs/<id>.md`, gabarit du kit) : contexte, critères d'acceptation `CA-n` au format Étant donné / Quand / Alors, contrat du service, hors-périmètre, zéro question ouverte. Un humain la déclare prête. Pas de spec prête, pas d'implémentation.
 2. **Tests d'acceptation, avant le code.** Un rédacteur séparé, en contexte neuf (`/foundation-workflow:writing-acceptance-tests`, agent `acceptance-test-writer`), traduit chaque critère en test, sans connaître l'implémentation. Un humain relit ces tests avant le début de l'implémentation. Ils arrivent dans un commit ou une PR à part, puis restent figés.
 3. **Implémentation** (`/foundation-workflow:implementing-changes`). L'implémenteur fait passer les tests d'acceptation sans les modifier. Il ajoute les tests unitaires de sa logique. S'il pense qu'un test d'acceptation est faux, il s'arrête, décrit le désaccord, et un humain arbitre.
 4. **Vérification** (`/foundation-workflow:verifying-changes`) : conventions, build, tests, comme la CI, avec le rapport à coller dans la PR.
-5. **Relecture en contexte neuf** (`/foundation-workflow:reviewing-changes`) : un agent qui n'a pas écrit le code relit le diff contre les règles.
+5. **Relecture en contexte neuf** (`/foundation-workflow:reviewing-changes`) : deux agents qui n'ont pas écrit le code, en parallèle. `change-reviewer` relit le diff contre les règles ; `acceptance-verifier` vérifie que chaque critère est réalisé et prouvé. Deux tours de relecture au plus : au-delà, les points restants vont dans la PR, ouverte en brouillon.
 6. **PR.** Revue et merge humains. La CI produit le rapport de preuve qui fait foi ; celui de l'agent est indicatif.
 
 Un correctif suit le même chemin en plus court : le test qui reproduit le bug d'abord, vu en échec, puis la correction.

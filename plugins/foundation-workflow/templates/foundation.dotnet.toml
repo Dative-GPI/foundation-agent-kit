@@ -6,7 +6,7 @@ base = "origin/dev"                       # branche visée par les PR
 protected = ["main", "master", "dev"]     # jamais de push direct
 
 [conventions]
-packs = ["dotnet", "vue", "vue-app"]      # packs du kit : dotnet, vue, vue-app
+packs = ["dotnet", "vue", "vue-app"]      # packs du kit : dotnet, vue, vue-app, vue-lib
 checks = ".claude/checks.py"              # checks propres au dépôt (facultatif)
 
 [acceptance]

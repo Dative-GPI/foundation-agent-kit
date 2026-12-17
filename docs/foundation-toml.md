@@ -6,7 +6,7 @@ Ce fichier est le contrat entre un dépôt et le kit : les scripts du kit (`veri
 |---|---|---|---|
 | `[repo] base` | chaîne | `origin/main` | Référence git de la branche visée par les PR. La base d'un diff est `merge-base(HEAD, base)`. |
 | `[repo] protected` | liste | `["main", "master", "dev", "develop"]` | Branches sur lesquelles un agent ne pousse jamais. |
-| `[conventions] packs` | liste | `[]` | Packs de conventions du kit : `dotnet`, `vue`, `vue-app`. Un nom inconnu est une erreur. |
+| `[conventions] packs` | liste | `[]` | Packs de conventions du kit : `dotnet`, `vue`, `vue-app` (application qui consomme foundation-shared-ui), `vue-lib` (bibliothèque de composants). Un nom inconnu est une erreur. |
 | `[conventions] checks` | chemin | `.claude/checks.py` | Checks propres au dépôt (liste `CHECKS` de `foundation_kit.Check`). Facultatif. |
 | `[acceptance] paths` | liste de globs | `["tests/acceptance/**"]` | Tests d'acceptation figés. |
 | `[[verify.steps]]` | tableau | `[]` | Étapes de vérification, lancées dans l'ordre. |

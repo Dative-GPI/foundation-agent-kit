@@ -30,7 +30,7 @@
 - Couleurs par `ColorEnum` ou une `ColorBase` reçue, jamais une chaîne littérale dans notre code.
 - Textes : `$tr("cle.en-kebab-case", "Fallback anglais", …paramètres)`, toujours avec le fallback.
 - Pas de `style="…"` littéral pour ce qu'une classe ou une prop d'un `FS*` sait faire ; `:style` seulement pour une valeur calculée.
-- Avant d'écrire un composant, chercher le composant `FS*` qui existe déjà (catalogue Storybook de foundation-shared-ui). Envelopper Vuetify directement (`<v-…>`) n'est permis que dans la bibliothèque, dont c'est le rôle.
+- Avant d'écrire ou d'utiliser un composant, lire la fiche du composant `FS*` (props, events, slots, exemples) dans le catalogue Storybook de foundation-shared-ui ou son serveur MCP de documentation quand il tourne. Ne jamais utiliser une prop, un event ou un slot absent de la fiche. Envelopper Vuetify directement (`<v-…>`) n'est permis que dans la bibliothèque, dont c'est le rôle.
 
 ## Dans foundation-shared-ui seulement
 
@@ -41,7 +41,9 @@
 
 ## Dans une application seulement
 
-- Les composants `FS*` sont importés automatiquement par le loader de foundation-shared-ui : ne pas les importer à la main.
+- Les composants `FS*` et Vuetify sont importés automatiquement par le loader de foundation-shared-ui : ne pas les importer à la main.
+- Les routes de l'application sont scopées `/organisations/:organisationId/…`.
+- Un sous-objet d'agrégat (graphique, tableau de bord) porte une clé stable générée côté client (`hiddenCode`, `uuidv4()`) : ne jamais faire correspondre sur son `id`, qui change à chaque sauvegarde.
 - Un composant de l'application qui serait utile à d'autres applications se propose à foundation-shared-ui plutôt que de se copier.
 
 ## Nommage

@@ -8,19 +8,19 @@ argument-hint: "<module> <entité> <cas d'usage>"
 
 Entrée : `$ARGUMENTS` (par exemple `Core Device getMany`).
 
-Avant tout : lire `references/architecture.md` et `references/security.md` du skill `dotnet-standards`, puis trouver dans le dépôt l'entité la plus proche qui suit déjà ce chemin et s'en servir de modèle (fichier par fichier).
+Avant tout : lire `references/architecture.md`, `references/api.md` et `references/security.md` du skill `dotnet-standards`, puis trouver dans le dépôt l'entité la plus proche qui suit déjà ce chemin et s'en servir de modèle (fichier par fichier).
 
 ## Fichiers, dans l'ordre
 
 1. **Autorisation** : constante dans `Authorizations.cs` du Kernel, et sa déclaration dans les fixtures de permissions (avec traduction), sauf si la requête réutilise une autorisation existante. Accès ouvert à tout membre : `Authorizations => new[] { Permissions.AnyMember };`, justifié dans la PR, jamais une liste vide.
 2. **Requête** : `Requests/Queries/<Entités>/<Entité>sQuery.cs` ou `Requests/Commands/...`, qui implémente l'interface du module et déclare `Authorizations`. Pas d'identifiant d'organisation dans ses propriétés : il vient du contexte.
 3. **Handler** : `Handlers/QueryHandlers/...` ou `Handlers/CommandHandlers/...`. Il passe par les abstractions (repositories, providers), filtre par l'organisation du contexte, et ne valide pas de transaction lui-même.
-4. **Contrôle d'accès à la ressource** : pour une requête sur un identifiant, le middleware ou le contrôle du dépôt qui vérifie l'appartenance à l'organisation, placé dans le pipeline avant le handler.
-5. **Injecteur** : enregistrement du handler et de son pipeline (`With<PermissionsMiddleware>()`, contrôle d'accès, `Add<Handler>()`, `Build()`) dans l'injecteur de l'entité, appelé par le `DependencyInjector` du module.
-6. **Repository** (si besoin) : méthode dans l'interface du Kernel, implémentation dans `Context.Kernel`, filtrage et projection en base.
-7. **Service** : construit la requête depuis le ViewModel, exécute le pipeline, convertit le résultat.
+4. **Contrôle d'appartenance** : pour une entité de l'organisation, le `Licit{Entité}Middleware` qui vérifie que la ressource appartient à l'organisation du contexte et lève une exception sinon. Pour une entité de jointure, un `Unique{Entité}Middleware` sur Create.
+5. **Injecteur** : enregistrement du handler et de son pipeline (`.With<PermissionsMiddleware>()`, `.Add<Licit…Middleware>()`, `.Add<…Handler>()`, `.Build()`) dans l'injecteur de l'entité, appelé par le `DependencyInjector` du module. Une mutation en `ICommandHandler`, une lecture en `IQueryHandler`.
+6. **Repository** (si besoin) : méthode standard dans l'interface de `Domain`, implémentation dans `Context.Kernel`, filtrage en base. Une donnée qui assemble plusieurs domaines passe par un Provider de `CrossCutting`.
+7. **Service** : construit la requête depuis le ViewModel, exécute le pipeline ; après une mutation, recharge l'entité (repository ou Provider) et la convertit en ViewModel.
 8. **ViewModels et mapping** : ViewModel d'entrée (filtres, création, mise à jour) et de sortie ; mapping écrit à la main ou selon la convention en place dans le dépôt.
-9. **Contrôleur** : route sous `organisations/{organisationId:Guid}/...` pour Core, méthode HTTP selon la convention du dépôt, appel du service, rien d'autre.
+9. **Contrôleur** : route plate (`{entities}`, sous `organisations/{organisationId:Guid}/` pour Core), verbes du CRUD standard (Update en `POST {entities}/{id:Guid}`), appel du service, rien d'autre.
 10. **Client front** (si l'application a une UI) : DTO, modèle, URL et composables via la `ServiceFactory` de Bones.UI, selon `foundation-vue:vue-standards`.
 
 ## Tests

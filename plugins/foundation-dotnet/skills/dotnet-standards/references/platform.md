@@ -11,6 +11,27 @@
 
 ## Style
 
+```csharp
+var devices = await _deviceRepository.GetMany(new DevicesFilter()
+{
+    OrganisationId = context.OrganisationId,
+    Search = filter.Search
+});
+
+var result = devices
+    .Where(d => d.Enabled)
+    .Select(d => d.Id);
+
+return result;
+```
+
+- Jamais `return await x;` : `var result = await x;` puis `return result;` (point d'arrêt sur la valeur rendue). Jamais `(await x).Method()` : une ligne pour l'`await`, une pour la transformation.
+- Jamais d'`await` d'appel en base dans une boucle : charger d'abord par un filtre large (liste d'identifiants), puis traiter en mémoire.
+- Correspondance en mémoire par clé : `Join` / `GroupJoin`, jamais `.Where(x => ids.Contains(x.Key))` (dans une requête EF, `Contains` devient un `IN` et reste correct).
+- LINQ : un opérateur par ligne. `IEnumerable<T>` par défaut ; `List<T>` seulement pour muter ou indexer ; pas de `.ToList()` sans raison technique.
+- Un filtre passé en argument : `new XxxFilter()` en fin de ligne, accolades sur leurs lignes, une propriété par ligne.
+- Pas de méthode privée appelée une seule fois : l'inliner et structurer par des commentaires ; une extraction justifiée va dans une classe dédiée. Exception : les handlers d'acteur `OnXxx` branchés dans un `Receive`, qui gardent le bloc des `Receive` lisible comme une table de routage.
+
 - `async`/`await` de bout en bout, `CancellationToken` propagé ; jamais `.Wait()`, `.GetAwaiter().GetResult()` ni `async void`.
 - Nullable activé ; pas de `!` pour faire taire l'analyseur sans commentaire qui dit pourquoi la valeur ne peut pas être nulle.
 - Les avertissements du compilateur sont des erreurs en CI (`-warnaserror` ou `TreatWarningsAsErrors`). Un `#pragma warning disable` porte sa justification sur la même ligne.

@@ -8,13 +8,13 @@ Le kit porte le **comment** (workflow, conventions communes, scripts de vérific
 
 | Plugin | Pour qui | Contient |
 |---|---|---|
-| `foundation-workflow` | Tout dépôt | Skills `development-workflow`, `writing-acceptance-tests`, `implementing-changes`, `verifying-changes`, `reviewing-changes`, `setting-up-repo` ; agents `acceptance-test-writer` et `change-reviewer` ; hooks de conventions, de garde git et de tests d'acceptation figés ; modèles de configuration |
+| `foundation-workflow` | Tout dépôt | Skills `development-workflow`, `writing-specs`, `writing-acceptance-tests`, `implementing-changes`, `verifying-changes`, `reviewing-changes`, `setting-up-repo` ; agents `acceptance-test-writer`, `acceptance-verifier` et `change-reviewer` ; hooks de conventions, de garde git et de tests d'acceptation figés ; modèles de configuration |
 | `foundation-dotnet` | Back-end .NET | Skill `dotnet-standards` (architecture, sécurité, accès aux données, tests, plateforme) et `adding-a-request` |
 | `foundation-vue` | Front Vue 3 | Skill `vue-standards` (composants, services Bones.UI, null et undefined, tests) |
 
 ### Ce que font les hooks
 
-- **Conventions** (`PostToolUse`, `Stop`) : après chaque édition, les lignes ajoutées sont contrôlées par les packs activés (`dotnet`, `vue`, `vue-app`) et par les checks propres au dépôt. Une violation est renvoyée à l'agent avec la règle qui la justifie.
+- **Conventions** (`PostToolUse`, `Stop`) : après chaque édition, les lignes ajoutées sont contrôlées par les packs activés (`dotnet`, `vue`, `vue-app`, `vue-lib`) et par les checks propres au dépôt. Une violation est renvoyée à l'agent avec la règle qui la justifie.
 - **Garde git** (`PreToolUse` sur Bash) : refuse force push, push sur une branche protégée, merge, tag, approbation de PR et publication de paquet. Revue, merge et publication restent humains.
 - **Tests d'acceptation figés** (`PreToolUse` sur les éditions) : seul l'agent `acceptance-test-writer` écrit dans `tests/acceptance/`. En CI, `guard_acceptance.py --base` refuse une branche qui modifie à la fois ces tests et le code de production.
 

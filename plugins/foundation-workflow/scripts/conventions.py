@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from foundation_kit import Check, added_lines, base_ref, changed_files, load_config, merge_base, repo_root  # noqa: E402
 
-PACKS = {"dotnet": "packs.dotnet", "vue": "packs.vue", "vue-app": "packs.vue_app"}
+PACKS = {"dotnet": "packs.dotnet", "vue": "packs.vue", "vue-app": "packs.vue_app", "vue-lib": "packs.vue_lib"}
 DEFAULT_REPO_CHECKS = ".claude/checks.py"
 COMMENT_RE = re.compile(r"^\s*(?://(?!\s*@ts-)|\*|/\*|<!--)")
 

@@ -5,7 +5,7 @@ RULE = "foundation-vue:vue-standards"
 
 CHECKS = [
     Check("VUE-APP-MANUAL-IMPORT", is_ts,
-          rx(r"""import\s+FS\w+\s+from\s*["']@dative-gpi/foundation-[a-z-]+/components/"""),
-          "Import manuel d'un composant `FS*` dans une application : le loader de foundation-shared-ui l'importe automatiquement.",
+          rx(r"""from\s*["']vuetify/components|import\s+(?!type\b)\{?[^;]*\bFS[A-Z]\w*\b[^;]*\}?\s*from\s*["']@dative-gpi/foundation-[a-z-]+/components"""),
+          "Import manuel d'un composant Vuetify ou `FS*` dans une application : ils sont importés automatiquement.",
           RULE),
 ]

@@ -1,0 +1,10 @@
+{
+  "name": "foundation-workflow",
+  "version": "0.1.0",
+  "description": "Workflow de développement Foundation : tests d'acceptation avant le code, vérification déterministe, relecture en contexte neuf, garde-fous git.",
+  "author": {
+    "name": "Dative",
+    "url": "https://github.com/Dative-GPI"
+  },
+  "repository": "https://github.com/Dative-GPI/foundation-agent-kit"
+}

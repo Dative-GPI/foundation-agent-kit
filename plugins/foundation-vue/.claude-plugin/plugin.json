@@ -1,0 +1,10 @@
+{
+  "name": "foundation-vue",
+  "version": "0.1.0",
+  "description": "Standards front Vue 3 Foundation : composants foundation-shared-ui, services Bones.UI, null et undefined, stories.",
+  "author": {
+    "name": "Dative",
+    "url": "https://github.com/Dative-GPI"
+  },
+  "repository": "https://github.com/Dative-GPI/foundation-agent-kit"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "foundation-dotnet",
+  "version": "0.1.0",
+  "description": "Standards back-end .NET Foundation : architecture Kernel, pipelines Bones.Flow, sécurité par construction, tests au niveau service.",
+  "author": {
+    "name": "Dative",
+    "url": "https://github.com/Dative-GPI"
+  },
+  "repository": "https://github.com/Dative-GPI/foundation-agent-kit"
+}

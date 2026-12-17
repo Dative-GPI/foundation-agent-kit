@@ -1,0 +1,37 @@
+# .claude/foundation.toml — configuration lue par les scripts du kit (verify.py, conventions.py,
+# guard_acceptance.py). Modèle pour une application ou une extension Foundation (.NET + Vue).
+
+[repo]
+base = "origin/dev"                       # branche visée par les PR
+protected = ["main", "master", "dev"]     # jamais de push direct
+
+[conventions]
+packs = ["dotnet", "vue", "vue-app"]      # packs du kit : dotnet, vue, vue-app, vue-lib
+checks = ".claude/checks.py"              # checks propres au dépôt (facultatif)
+
+[acceptance]
+paths = ["tests/acceptance/**"]           # tests figés, écrits avant l'implémentation
+
+# Étapes lancées par verify.py, dans l'ordre, si le diff touche un fichier de `when`.
+# Reprendre les commandes exactes de la CI du dépôt.
+
+[[verify.steps]]
+name = "build"
+run = "dotnet build MyExtension.sln -warnaserror"
+when = ["**/*.cs", "**/*.csproj", "Directory.*.props", "*.sln"]
+
+[[verify.steps]]
+name = "tests"
+run = "dotnet test MyExtension.sln --no-build"
+when = ["**/*.cs", "**/*.csproj", "Directory.*.props"]
+note = "les tests d'intégration démarrent PostgreSQL avec Testcontainers : Docker requis"
+
+[[verify.steps]]
+name = "front-lint"
+run = "npm run lint"
+when = ["src/**/*.ts", "src/**/*.vue", "package.json", "eslint.config.js"]
+
+[[verify.steps]]
+name = "front-types"
+run = "npm run type-check"
+when = ["src/**/*.ts", "src/**/*.vue", "package.json", "tsconfig*.json"]

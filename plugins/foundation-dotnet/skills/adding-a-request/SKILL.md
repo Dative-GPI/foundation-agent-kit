@@ -12,7 +12,7 @@ Avant tout : lire `references/architecture.md` et `references/security.md` du sk
 
 ## Fichiers, dans l'ordre
 
-1. **Autorisation** : constante dans `Authorizations.cs` du Kernel, et sa déclaration dans les fixtures de permissions (avec traduction), sauf si la requête réutilise une autorisation existante. Accès ouvert à tout membre : le marqueur explicite du dépôt, justifié dans la PR.
+1. **Autorisation** : constante dans `Authorizations.cs` du Kernel, et sa déclaration dans les fixtures de permissions (avec traduction), sauf si la requête réutilise une autorisation existante. Accès ouvert à tout membre : `Authorizations => new[] { Permissions.AnyMember };`, justifié dans la PR, jamais une liste vide.
 2. **Requête** : `Requests/Queries/<Entités>/<Entité>sQuery.cs` ou `Requests/Commands/...`, qui implémente l'interface du module et déclare `Authorizations`. Pas d'identifiant d'organisation dans ses propriétés : il vient du contexte.
 3. **Handler** : `Handlers/QueryHandlers/...` ou `Handlers/CommandHandlers/...`. Il passe par les abstractions (repositories, providers), filtre par l'organisation du contexte, et ne valide pas de transaction lui-même.
 4. **Contrôle d'accès à la ressource** : pour une requête sur un identifiant, le middleware ou le contrôle du dépôt qui vérifie l'appartenance à l'organisation, placé dans le pipeline avant le handler.

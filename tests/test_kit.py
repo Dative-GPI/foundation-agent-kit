@@ -101,6 +101,13 @@ class ConventionsTest(unittest.TestCase):
         self.assertIn("CSPROJ-TFM", result.stdout)
         self.assertIn("CSPROJ-PACKAGE-VERSION", result.stdout)
 
+    def test_empty_authorizations_are_refused(self):
+        self.repo.write("src/Query.cs", "class Q {\n  public IEnumerable<string> Authorizations => Enumerable.Empty<string>();\n}\n")
+        self.repo.write("src/Open.cs", "class O {\n  public IEnumerable<string> Authorizations => new[] { Permissions.AnyMember };\n}\n")
+        result = self.conventions("--base", "main")
+        self.assertIn("src/Query.cs:2 [CS-EMPTY-AUTHORIZATIONS]", result.stdout)
+        self.assertNotIn("src/Open.cs", result.stdout)
+
     def test_repo_checks_are_loaded(self):
         self.repo.write(".claude/checks.py", textwrap.dedent("""
             from foundation_kit import Check, is_cs, rx

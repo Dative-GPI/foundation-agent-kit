@@ -118,6 +118,9 @@ def main(argv: List[str]) -> int:
         return 0
 
     if argv[:1] == ["--base"] and len(argv) == 2:
+        if not merge_base(argv[1]):
+            print(f"Impossible de calculer merge-base(HEAD, {argv[1]}) : faire `git fetch` d'abord.", file=sys.stderr)
+            return 2
         violations = branch_violations(checks, argv[1])
         print(report(violations) if violations else "Conventions : OK (aucune violation sur les lignes ajoutées).")
         return 1 if violations else 0

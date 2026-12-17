@@ -56,7 +56,7 @@ Les hooks demandent Python 3.11 ou plus. Sans Python, ils ne font rien.
 |---|---|
 | `CLAUDE.md` | Carte du dépôt, commandes, pièges. Un plugin ne peut pas en fournir. |
 | `.claude/rules/*.md` | Règles propres au domaine, ciblées par `paths:`. |
-| `.claude/foundation.toml` | Branche de base, packs de conventions, étapes de vérification, chemins des tests d'acceptation. |
+| `.claude/foundation.toml` | Branche de base, packs de conventions, étapes de vérification, chemins des tests d'acceptation. Format décrit dans [docs/foundation-toml.md](docs/foundation-toml.md). |
 | `.claude/checks.py` | Checks de conventions propres au dépôt. |
 | `.claude/settings.json` | Plugins activés et permissions propres au dépôt. |
 
@@ -73,7 +73,7 @@ Le détail est dans le skill [`development-workflow`](plugins/foundation-workflo
 
 ## Versions
 
-Le kit suit semver. Un changement qui casse un `.claude/foundation.toml` existant ou retire un skill est une version majeure. Chaque dépôt monte de tag dans sa propre PR, vérifiée par sa CI, quand il en a besoin. Voir [CHANGELOG.md](CHANGELOG.md).
+Le kit suit semver. Le format de `.claude/foundation.toml`, les noms et options des scripts et leurs codes de sortie sont un contrat ([docs/foundation-toml.md](docs/foundation-toml.md)) : les casser, ou retirer un skill, est une version majeure. Chaque dépôt monte de tag dans sa propre PR, vérifiée par sa CI, quand il en a besoin. Voir [CHANGELOG.md](CHANGELOG.md).
 
 ## Contribuer
 

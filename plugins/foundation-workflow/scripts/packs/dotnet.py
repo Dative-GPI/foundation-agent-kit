@@ -19,6 +19,12 @@ CHECKS = [
           rx(r"\b(?:FromSqlRaw|ExecuteSqlRaw(?:Async)?|SqlQueryRaw)\s*(?:<[^>]*>)?\s*\(\s*\$\""),
           "SQL construit par interpolation dans une méthode `Raw` : utiliser `FromSql`/`ExecuteSql` (paramétrés) ou des paramètres explicites.",
           RULE),
+    Check("CS-EMPTY-AUTHORIZATIONS", is_cs,
+          rx(r"\bAuthorizations\s*(?:=>|=)\s*(?:Enumerable\.Empty<string>\(\)|Array\.Empty<string>\(\)"
+             r"|new\s+string\s*\[\s*0?\s*\]\s*(?:\{\s*\})?\s*;|new\s*(?:string)?\s*\[\s*\]\s*\{\s*\}|new\s+List<string>\s*\(\s*\)\s*;)"),
+          "Liste d'autorisations vide : elle ne veut jamais dire « ouvert ». Déclarer l'autorisation requise, "
+          "ou `new[] { Permissions.AnyMember }` pour un accès ouvert à tout membre, justifié dans la PR.",
+          RULE),
     Check("CSPROJ-PACKAGE-VERSION", is_csproj, rx(r"<PackageReference\b[^>]*\bVersion\s*="),
           "Version dans un `PackageReference` : les versions vivent dans `Directory.Packages.props` (gestion centralisée).",
           RULE),

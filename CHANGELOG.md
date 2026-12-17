@@ -2,6 +2,9 @@
 
 ## Next version
 
+- Accès ouvert déclaré par `Permissions.AnyMember` ; check `CS-EMPTY-AUTHORIZATIONS` dans le pack `dotnet`.
+- `docs/foundation-toml.md` : format de `.claude/foundation.toml` et des scripts, traité comme un contrat versionné.
+
 ## 0.1.0
 
 Première version.

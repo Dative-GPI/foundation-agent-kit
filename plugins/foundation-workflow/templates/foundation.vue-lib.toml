@@ -1,0 +1,33 @@
+# .claude/foundation.toml — modèle pour une bibliothèque front (type foundation-shared-ui).
+
+[repo]
+base = "origin/main"
+protected = ["main"]
+
+[conventions]
+packs = ["vue"]
+checks = ".claude/checks.py"
+
+[acceptance]
+paths = ["tests/acceptance/**"]
+
+[[verify.steps]]
+name = "lint"
+run = "npm run lint"
+when = ["**/*.ts", "**/*.vue", "**/*.js", "package.json", "eslint.config.js"]
+
+[[verify.steps]]
+name = "types"
+run = "npm run type-check"
+when = ["**/*.ts", "**/*.vue", "package.json", "tsconfig*.json"]
+
+[[verify.steps]]
+name = "tests"
+run = "npm test"
+when = ["src/**", "tests/**", "package.json"]
+
+[[verify.steps]]
+name = "stories"
+run = "dev/storybook/scripts/test-stories.sh --changed {base}"
+when = ["src/**", "dev/storybook/**"]
+note = "dans l'image Docker Playwright : Docker requis"

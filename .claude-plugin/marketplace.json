@@ -1,0 +1,24 @@
+{
+  "name": "dative-foundation",
+  "description": "Standards de développement DAT'Foundation pour Claude Code : workflow, conventions .NET et Vue, tests et preuves.",
+  "owner": {
+    "name": "Dative"
+  },
+  "plugins": [
+    {
+      "name": "foundation-workflow",
+      "source": "./plugins/foundation-workflow",
+      "description": "Workflow de développement : tests d'acceptation écrits avant le code, vérification déterministe, relecture en contexte neuf, garde-fous git."
+    },
+    {
+      "name": "foundation-dotnet",
+      "source": "./plugins/foundation-dotnet",
+      "description": "Standards back-end .NET d'une application ou extension Foundation : architecture Kernel, pipelines Bones.Flow, sécurité, tests."
+    },
+    {
+      "name": "foundation-vue",
+      "source": "./plugins/foundation-vue",
+      "description": "Standards front Vue 3 : composants foundation-shared-ui, services Bones.UI, null et undefined, stories."
+    }
+  ]
+}

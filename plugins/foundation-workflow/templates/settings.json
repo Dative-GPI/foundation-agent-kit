@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "extraKnownMarketplaces": {
+    "dative-foundation": {
+      "source": {
+        "source": "github",
+        "repo": "Dative-GPI/foundation-agent-kit",
+        "ref": "v0.1.0"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "foundation-workflow@dative-foundation": true,
+    "foundation-dotnet@dative-foundation": true,
+    "foundation-vue@dative-foundation": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git grep *)",
+      "Bash(git fetch *)",
+      "Bash(git switch *)",
+      "Bash(git checkout -b *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git worktree *)",
+      "Bash(git merge-base *)",
+      "Bash(git push -u origin features/*)",
+      "Bash(git push origin features/*)",
+      "Bash(git push -u origin fixes/*)",
+      "Bash(git push origin fixes/*)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet test *)",
+      "Bash(npm run lint)",
+      "Bash(npm run type-check)",
+      "Bash(npm test)"
+    ],
+    "ask": [
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(dotnet ef database *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./**/appsettings.*.local.json)",
+      "Edit(**/Migrations/*ModelSnapshot.cs)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force *)",
+      "Bash(git push * --force-with-lease *)",
+      "Bash(git tag *)",
+      "Bash(git merge *)",
+      "Bash(git rebase *)",
+      "Bash(npm publish *)",
+      "Bash(dotnet nuget push *)"
+    ]
+  }
+}
